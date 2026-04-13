@@ -1,0 +1,13 @@
+name: Vantura Batch Trigger
+on:
+  schedule:
+    # To wyzwoli proces co 6 godzin (4 razy na dobę)
+    - cron: '0 */6 * * *'
+  workflow_dispatch: # Pozwala też kliknąć "Run" ręcznie na GitHubie
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Trigger Batch
+        run: curl -s https://lurre-vanturaopis.hf.space/start_batch
