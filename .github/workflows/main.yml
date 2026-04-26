@@ -1,13 +1,14 @@
-name: Vantura Batch Trigger
+name: Vantura Main App Wakeup
 on:
   schedule:
-    # To wyzwoli proces co 6 godzin (4 razy na dobę)
-    - cron: '0 */6 * * *'
-  workflow_dispatch: # Pozwala też kliknąć "Run" ręcznie na GitHubie
+    # Ten będzie pukał co 6 godzin, żeby mapa była zawsze "ciepła"
+    - cron: '30 */6 * * *' 
+  workflow_dispatch: # Żebyś mogła go odpalić ręcznie guzikiem
 
 jobs:
   ping:
     runs-on: ubuntu-latest
     steps:
-      - name: Trigger Batch
+      - name: Wake up Vantura Main App
         run: curl -s https://lurre-vanturaopis.hf.space/start_batch
+        
